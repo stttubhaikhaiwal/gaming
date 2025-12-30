@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login / Sign Up</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <style>
+    *{box-sizing:border-box;font-family:Arial, sans-serif}
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f172a;color:#fff}
+    .card{width:100%;max-width:380px;background:#111827;border-radius:14px;padding:22px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+    h2{text-align:center;margin:6px 0 16px}
+    .tabs{display:flex;gap:8px;margin-bottom:16px}
+    .tabs button{flex:1;padding:10px;border:none;border-radius:10px;background:#1f2937;color:#cbd5e1;cursor:pointer}
+    .tabs button.active{background:#2563eb;color:#fff}
+    label{font-size:13px;color:#cbd5e1}
+    input{width:100%;padding:12px;margin:6px 0 12px;border-radius:10px;border:1px solid #374151;background:#020617;color:#fff}
+    .btn{width:100%;padding:12px;border:none;border-radius:12px;background:#22c55e;color:#022c22;font-weight:bold;cursor:pointer}
+    .msg{font-size:13px;color:#a7f3d0;text-align:center;margin-top:10px}
+    .hide{display:none}
+    /* Dashboard */
+    .dash{display:none;text-align:center}
+    .wallet{background:#020617;border:1px solid #374151;border-radius:12px;padding:14px;margin:10px 0}
+    .links a{display:block;margin:8px 0;padding:12px;border-radius:12px;background:#2563eb;color:#fff;text-decoration:none}
+  </style>
+</head>
+<body>
+
+  <!-- AUTH CARD -->
+  <div class="card" id="authCard">
+    <h2>Welcome</h2>
+
+    <div class="tabs">
+      <button id="loginTab" class="active" onclick="showLogin()">Login</button>
+      <button id="signupTab" onclick="showSignup()">Sign Up</button>
+    </div>
+
+    <!-- LOGIN -->
+    <div id="loginForm">
+      <label>Mobile Number</label>
+      <input type="tel" id="l_mobile" placeholder="10 digit mobile" />
+      <label>Gmail</label>
+      <input type="email" id="l_email" placeholder="name@gmail.com" />
+      <button class="btn" onclick="login()">Login</button>
+      <div class="msg" id="l_msg"></div>
+    </div>
+
+    <!-- SIGNUP -->
+    <div id="signupForm" class="hide">
+      <label>Mobile Number</label>
+      <input type="tel" id="s_mobile" placeholder="10 digit mobile" />
+      <label>Gmail</label>
+      <input type="email" id="s_email" placeholder="name@gmail.com" />
+      <button class="btn" onclick="signup()">Create Account</button>
+      <div class="msg" id="s_msg"></div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD -->
+  <div class="card dash" id="dashboard">
+    <h2>Home Dashboard</h2>
+    <div class="wallet">Wallet Balance: ₹<b id="bal">1000</b></div>
+    <div class="links">
+      <a href="#" onclick="alert('Withdraw (demo)')">Withdraw</a>
+      <a href="#" onclick="alert('Deposit (demo)')">Deposit</a>
+      <a href="https://wa.me/91XXXXXXXXXX" target="_blank">WhatsApp</a>
+      <a href="https://t.me/YOUR_TELEGRAM" target="_blank">Telegram</a>
+    </div>
+  </div>
+
+<script>
+  function showLogin(){
+    loginTab.classList.add('active'); signupTab.classList.remove('active');
+    loginForm.classList.remove('hide'); signupForm.classList.add('hide');
+  }
+  function showSignup(){
+    signupTab.classList.add('active'); loginTab.classList.remove('active');
+    signupForm.classList.remove('hide'); loginForm.classList.add('hide');
+  }
+
+  function valid(m,e){
+    return /^\d{10}$/.test(m) && e.endsWith('@gmail.com');
+  }
+
+  function login(){
+    const m=l_mobile.value.trim(), e=l_email.value.trim();
+    l_msg.textContent = valid(m,e) ? (goDash(), '') : 'Invalid mobile or Gmail';
+  }
+  function signup(){
+    const m=s_mobile.value.trim(), e=s_email.value.trim();
+    s_msg.textContent = valid(m,e) ? (goDash(), '') : 'Invalid mobile or Gmail';
+  }
+  function goDash(){
+    authCard.style.display='none';
+    dashboard.style.display='block';
+  }
+</script>
+
+</body>
+</html>
